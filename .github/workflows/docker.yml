@@ -22,8 +22,10 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run automated tests
+        run: pytest -v
 
       - name: Build Docker image
-        run: |
-          docker build -t online-shopping-app .
-
+        run: docker build -t online-shopping-app .
