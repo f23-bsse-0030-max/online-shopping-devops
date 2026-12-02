@@ -1,8 +1,36 @@
-
 services:
   shopping-app:
     build: .
     container_name: online-shopping-app
     ports:
       - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_NAME: shopping
+      DB_USER: shopuser
+      DB_PASSWORD: shop123
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: shopping-database
+    environment:
+      POSTGRES_DB: shopping
+      POSTGRES_USER: shopuser
+      POSTGRES_PASSWORD: shop123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopuser -d shopping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
