@@ -20,9 +20,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-          pip install pytest
+        run: pip install -r requirements.txt
+
+      - name: Run linter
+        run: flake8 --max-line-length=100 app.py test_app.py
 
       - name: Run automated tests
         run: pytest -v
