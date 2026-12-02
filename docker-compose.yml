@@ -1,0 +1,8 @@
+
+services:
+  shopping-app:
+    build: .
+    container_name: online-shopping-app
+    ports:
+      - "5000:5000"
+    restart: unless-stopped

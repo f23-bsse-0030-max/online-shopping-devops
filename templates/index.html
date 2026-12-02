@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping Store</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+            margin: 0;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+        }
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+        }
+        .product {
+            background: white;
+            padding: 25px;
+            width: 190px;
+            border-radius: 12px;
+        }
+        .emoji { font-size: 55px; }
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Online Shopping Store</h1>
+        <p>Your favourite products in one place!</p>
+        <a href="/cart">View Cart ({{ cart_count }})</a>
+    </header>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product">
+            <div class="emoji">{{ product.emoji }}</div>
+            <h3>{{ product.name }}</h3>
+            <p>Rs. {{ product.price }}</p>
+            <a href="/add/{{ product.id }}">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
